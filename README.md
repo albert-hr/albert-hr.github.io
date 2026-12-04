@@ -42,9 +42,3 @@ Depois, acesse `http://localhost:8000` no navegador.
 
 ### Opção 3 — VS Code
 Instale a extensão **Live Server**, clique com o botão direito em `index.html` e selecione **Open with Live Server**.
-
-## Personalização Rápida
-
-- **Currículo:** adicione seu arquivo em `assets/docs/curriculo.pdf`.
-- **Imagens dos projetos:** substitua os arquivos em `assets/images/` por capturas reais e atualize o campo `image` em `src/data/projects.js`.
-- **Links e e-mail:** atualize os atributos `href="#"` de GitHub/LinkedIn e o e-mail em `index.html` (botão `Copiar e-mail` e texto exibido) e em `src/data/projects.js`.
