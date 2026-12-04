@@ -24,21 +24,3 @@ portfolio/
 │       └── renderProjects.js  # Renderização segura dos cards de projetos no DOM
 └── README.md
 ```
-
-## Como Rodar Localmente
-
-Como o projeto utiliza `<script type="module">`, os navegadores bloqueiam importações de ES Modules quando o arquivo `index.html` é aberto diretamente pelo protocolo `file://` (política de CORS). Para rodar corretamente, sirva a pasta por um servidor HTTP local:
-
-### Opção 1 — Node.js
-```bash
-npx serve .
-```
-
-### Opção 2 — Python
-```bash
-python -m http.server 8000
-```
-Depois, acesse `http://localhost:8000` no navegador.
-
-### Opção 3 — VS Code
-Instale a extensão **Live Server**, clique com o botão direito em `index.html` e selecione **Open with Live Server**.
