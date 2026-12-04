@@ -16,6 +16,6 @@ export const projects = [
     imageAlt:
       'Prévia da interface do sistema Just do Eat exibindo perfis de acesso, pedido com Parcela Amiga e entidades MySQL',
     liveUrl: 'https://justdoeat-kohl.vercel.app',
-    repoUrl: '#',
+    repoUrl: 'https://github.com/albert-hr/justdoeat',
   },
 ];
