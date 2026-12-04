@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfólio de Albert Henrique — Desenvolvedor Web Júnior com foco em JavaScript, Node.js, arquitetura modular, banco de dados relacional e segurança."
+    />
+    <title>Albert Henrique — Desenvolvedor Web Júnior</title>
+
+    <!-- Aplica o tema antes da primeira pintura para evitar flash claro/escuro -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <!-- Tipografia técnica e legível: IBM Plex Sans + IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Folhas de estilo modulares em ordem de cascata -->
+    <link rel="stylesheet" href="./src/styles/reset.css" />
+    <link rel="stylesheet" href="./src/styles/variables.css" />
+    <link rel="stylesheet" href="./src/styles/layout.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+  </head>
+  <body>
+    <!-- Cabeçalho fixo com marca, navegação, alternador de tema e link para currículo -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand">Albert Henrique</a>
+
+        <div class="header-controls">
+          <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+            <ul class="nav-list">
+              <li><a href="#projetos" class="nav-link">Projetos</a></li>
+              <li><a href="#stack" class="nav-link">Stack</a></li>
+              <li><a href="#sobre" class="nav-link">Sobre</a></li>
+              <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+
+            <div class="header-actions">
+              <a
+                href="./assets/docs/curriculo.pdf"
+                class="btn btn--secondary btn--sm"
+                download
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Baixar CV</span>
+              </a>
+            </div>
+          </nav>
+
+          <!-- Botão de tema sempre acessível no desktop e no mobile -->
+          <button
+            id="theme-toggle"
+            type="button"
+            class="btn btn--secondary btn--icon"
+            aria-label="Alternar tema"
+            aria-pressed="false"
+          >
+            <svg
+              class="icon icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="icon icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <!-- Botão hambúrguer visível apenas em telas pequenas -->
+          <button
+            id="menu-toggle"
+            type="button"
+            class="btn btn--secondary btn--icon menu-toggle"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <svg
+              class="icon icon-menu"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="8" x2="20" y2="8" />
+              <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+            <svg
+              class="icon icon-close"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Seção Hero: apresentação direta e amostra técnica do projeto principal -->
+      <section id="inicio" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-role">Desenvolvedor Web Júnior</p>
+            <h1 class="hero-title">Albert Henrique</h1>
+            <p class="hero-description">
+              Desenvolvimento de aplicações web responsivas com JavaScript e Node.js,
+              arquitetura modular, banco de dados relacional e boas práticas de segurança.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projetos" class="btn btn--primary btn--lg">Ver Projetos</a>
+
+              <div class="hero-links">
+                <a href="#" class="text-link">
+                  <span>GitHub</span>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17L17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#" class="text-link">
+                  <span>LinkedIn</span>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17L17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cartão técnico em código mostrando a estrutura do projeto principal -->
+          <aside class="hero-preview" aria-label="Resumo técnico do projeto em destaque">
+            <div class="hero-preview__header">
+              <span class="hero-preview__title">Just do Eat · FATEC</span>
+              <span class="hero-preview__status">Feira Tecnológica</span>
+            </div>
+
+            <div class="hero-preview__rows">
+              <div class="hero-preview__row">
+                <span class="hero-preview__label">Perfis</span>
+                <span class="hero-preview__value">Cliente, Restaurante, Instituição</span>
+              </div>
+              <div class="hero-preview__row">
+                <span class="hero-preview__label">Modelo</span>
+                <span class="hero-preview__value">Parcela Amiga</span>
+              </div>
+              <div class="hero-preview__row">
+                <span class="hero-preview__label">Base de dados</span>
+                <span class="hero-preview__value">Node.js + MySQL</span>
+              </div>
+            </div>
+
+            <div class="hero-preview__meter">
+              <div class="hero-preview__meter-head">
+                <span>Repasse social · Parcela Amiga</span>
+                <span class="hero-preview__value">68% da meta</span>
+              </div>
+              <div class="hero-preview__bar" aria-hidden="true">
+                <div class="hero-preview__fill"></div>
+              </div>
+            </div>
+
+            <div class="hero-preview__modules" aria-label="Módulos principais">
+              <span class="hero-preview__module">Autenticação multiperfil</span>
+              <span class="hero-preview__module">Modelagem UML</span>
+              <span class="hero-preview__module">Painel administrativo</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Seção Projetos: preenchida dinamicamente via src/js/renderProjects.js -->
+      <section id="projetos" class="section" aria-labelledby="projetos-titulo">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">01</span>
+            <h2 id="projetos-titulo" class="section-title">Projetos em Destaque</h2>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Seção Habilidades e Stack: 4 blocos em grid sem barras de porcentagem -->
+      <section id="stack" class="section" aria-labelledby="stack-titulo">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">02</span>
+            <h2 id="stack-titulo" class="section-title">Habilidades e Stack</h2>
+          </div>
+
+          <div class="stack-grid">
+            <article class="stack-card">
+              <h3 class="stack-card__title">Front-end</h3>
+              <ul class="stack-list">
+                <li class="stack-list__item">HTML5</li>
+                <li class="stack-list__item">CSS3</li>
+                <li class="stack-list__item">JavaScript</li>
+                <li class="stack-list__item">Design Responsivo</li>
+              </ul>
+            </article>
+
+            <article class="stack-card">
+              <h3 class="stack-card__title">Back-end &amp; Dados</h3>
+              <ul class="stack-list">
+                <li class="stack-list__item">Node.js</li>
+                <li class="stack-list__item">MySQL</li>
+                <li class="stack-list__item">Modelagem Relacional</li>
+                <li class="stack-list__item">Autenticação / RBAC</li>
+              </ul>
+            </article>
+
+            <article class="stack-card">
+              <h3 class="stack-card__title">Engenharia &amp; Segurança</h3>
+              <ul class="stack-list">
+                <li class="stack-list__item">Arquitetura Modular</li>
+                <li class="stack-list__item">Rate Limiting</li>
+                <li class="stack-list__item">Engenharia de Requisitos</li>
+                <li class="stack-list__item">UML</li>
+              </ul>
+            </article>
+
+            <article class="stack-card">
+              <h3 class="stack-card__title">Ferramentas</h3>
+              <ul class="stack-list">
+                <li class="stack-list__item">Git</li>
+                <li class="stack-list__item">GitHub</li>
+                <li class="stack-list__item">Vercel</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Sobre Mim -->
+      <section id="sobre" class="section" aria-labelledby="sobre-titulo">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">03</span>
+            <h2 id="sobre-titulo" class="section-title">Sobre Mim</h2>
+          </div>
+
+          <div class="about-grid">
+            <dl class="about-meta">
+              <div class="about-meta__item">
+                <dt class="about-meta__label">Formação</dt>
+                <dd class="about-meta__value">FATEC</dd>
+              </div>
+              <div class="about-meta__item">
+                <dt class="about-meta__label">Foco técnico</dt>
+                <dd class="about-meta__value">JavaScript e Node.js</dd>
+              </div>
+              <div class="about-meta__item">
+                <dt class="about-meta__label">Marco acadêmico</dt>
+                <dd class="about-meta__value">Feira Tecnológica</dd>
+              </div>
+            </dl>
+
+            <p class="about-text">
+              Durante a graduação na FATEC, conduzi projetos do levantamento de requisitos
+              e modelagem UML à implementação completa e apresentação na Feira Tecnológica.
+              Busco construir interfaces responsivas e back-ends em JavaScript e Node.js com
+              código limpo, arquitetura modular e atenção constante à segurança e à clareza dos dados.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Contato -->
+      <section id="contato" class="section" aria-labelledby="contato-titulo">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-index">04</span>
+            <h2 id="contato-titulo" class="section-title">Contato</h2>
+          </div>
+
+          <div class="contact-panel">
+            <div class="contact-info">
+              <p class="contact-lead">Disponível para oportunidades como Desenvolvedor Web Júnior</p>
+              <p class="contact-email">alberthrdev@gmail.com</p>
+              <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="contact-actions">
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="btn btn--primary"
+                data-email="alberthrdev@gmail.com"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span>Copiar e-mail</span>
+              </button>
+
+              <div class="contact-links">
+                <a href="#" class="text-link">
+                  <span>GitHub</span>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17L17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="#" class="text-link">
+                  <span>LinkedIn</span>
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17L17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé minimalista com ano dinâmico -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; <span id="current-year"></span> Albert Henrique
+        </p>
+        <p class="footer-note">HTML5, CSS3 e JavaScript ES Modules</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>

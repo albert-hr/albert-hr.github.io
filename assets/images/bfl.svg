@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Prévia do projeto BFL com estrutura modular e rate limiting">
+  <rect width="800" height="500" fill="#f7f4ee" />
+  <rect x="32" y="28" width="736" height="444" rx="12" fill="#fdfbf7" stroke="#dfd9ce" stroke-width="1" />
+
+  <!-- Cabeçalho -->
+  <line x1="32" y1="80" x2="768" y2="80" stroke="#dfd9ce" stroke-width="1" />
+  <text x="56" y="60" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#1f1b16">BFL</text>
+  <text x="102" y="59" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#7b7266">Refatoração Node.js &amp; Rate Limiting</text>
+  <rect x="614" y="42" width="130" height="24" rx="6" fill="#e5efe9" />
+  <text x="679" y="58" text-anchor="middle" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#1f5c47">60 req / min</text>
+
+  <!-- Coluna esquerda: árvore de pastas modular -->
+  <rect x="56" y="108" width="272" height="336" rx="10" fill="#f7f4ee" stroke="#dfd9ce" stroke-width="1" />
+  <text x="80" y="138" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#1f1b16">Estrutura modular</text>
+  <line x1="80" y1="154" x2="304" y2="154" stroke="#dfd9ce" stroke-width="1" />
+
+  <text x="80" y="186" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#1f1b16">src/</text>
+  <text x="96" y="216" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#5e554a">routes/</text>
+  <text x="96" y="246" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#5e554a">controllers/</text>
+  <rect x="88" y="260" width="212" height="30" rx="6" fill="#e5efe9" />
+  <text x="96" y="280" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" font-weight="500" fill="#1f5c47">middlewares/rateLimit.js</text>
+  <text x="96" y="314" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#5e554a">services/</text>
+  <text x="96" y="344" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#5e554a">public/styles/</text>
+  <text x="80" y="378" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#7b7266">Responsivo: desktop + mobile</text>
+
+  <!-- Coluna direita: registro de proteção contra abuso -->
+  <rect x="348" y="108" width="396" height="336" rx="10" fill="#f7f4ee" stroke="#dfd9ce" stroke-width="1" />
+  <text x="372" y="138" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#1f1b16">Proteção de rotas (Rate Limiting)</text>
+  <line x1="372" y1="154" x2="720" y2="154" stroke="#dfd9ce" stroke-width="1" />
+
+  <!-- Linha log 1 -->
+  <rect x="372" y="176" width="348" height="44" rx="6" fill="#fdfbf7" stroke="#dfd9ce" stroke-width="1" />
+  <text x="388" y="203" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#1f1b16">POST /api/login</text>
+  <text x="704" y="203" text-anchor="end" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#1f5c47">200 OK · 12/60</text>
+
+  <!-- Linha log 2 -->
+  <rect x="372" y="232" width="348" height="44" rx="6" fill="#fdfbf7" stroke="#dfd9ce" stroke-width="1" />
+  <text x="388" y="259" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#1f1b16">GET /api/produtos</text>
+  <text x="704" y="259" text-anchor="end" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#1f5c47">200 OK · 28/60</text>
+
+  <!-- Linha log 3 (bloqueada) -->
+  <rect x="372" y="288" width="348" height="44" rx="6" fill="#fdfbf7" stroke="#e4c6c4" stroke-width="1" />
+  <text x="388" y="315" font-family="'IBM Plex Mono', Consolas, monospace" font-size="13" fill="#1f1b16">POST /api/login</text>
+  <text x="704" y="315" text-anchor="end" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#b42318">429 Limitado</text>
+
+  <!-- Resumo de breakpoints -->
+  <text x="372" y="376" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#1f1b16">Layout ajustado para múltiplas telas</text>
+  <rect x="372" y="392" width="108" height="28" rx="6" fill="#fdfbf7" stroke="#dfd9ce" stroke-width="1" />
+  <text x="426" y="410" text-anchor="middle" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#5e554a">360px mobile</text>
+  <rect x="492" y="392" width="108" height="28" rx="6" fill="#fdfbf7" stroke="#dfd9ce" stroke-width="1" />
+  <text x="546" y="410" text-anchor="middle" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#5e554a">768px tablet</text>
+  <rect x="612" y="392" width="108" height="28" rx="6" fill="#fdfbf7" stroke="#dfd9ce" stroke-width="1" />
+  <text x="666" y="410" text-anchor="middle" font-family="'IBM Plex Mono', Consolas, monospace" font-size="12" fill="#5e554a">1280px desktop</text>
+</svg>
